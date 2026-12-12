@@ -1,0 +1,32 @@
+name: Import personal 3X-UI source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository (patch)
+        uses: actions/checkout@v4
+        with:
+          path: metadata
+      - name: Check out upstream v3.12.0
+        uses: actions/checkout@v4
+        with:
+          repository: MHSanaei/3x-ui
+          ref: v3.12.0
+          path: source
+          fetch-depth: 0
+      - name: Apply reviewed ad-removal patch
+        working-directory: source
+        run: |
+          git apply --check ../metadata/3x-ui-personal.patch
+          git apply ../metadata/3x-ui-personal.patch
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove project sponsor promotions, retain MTProto adTag"
+          git switch -c personal-v3.12.0
+          git remote add personal "https://github.com/$GITHUB_REPOSITORY.git"
+          git push personal HEAD:refs/heads/personal-v3.12.0
