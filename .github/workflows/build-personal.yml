@@ -12,6 +12,8 @@ jobs:
         with:
           ref: personal-v3.12.0
           fetch-depth: 0
+      - name: Check installer shell syntax
+        run: bash -n install.sh x-ui.sh
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
