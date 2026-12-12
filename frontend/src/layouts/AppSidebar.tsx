@@ -7,14 +7,11 @@ import type { MenuProps } from 'antd';
 import {
   ApartmentOutlined,
   CloseOutlined,
-  CloudServerOutlined,
   ClusterOutlined,
   CodeOutlined,
   DatabaseOutlined,
   DesktopOutlined,
-  DiscordOutlined,
   LogoutOutlined,
-  MailOutlined,
   MenuOutlined,
   MoonFilled,
   MoonOutlined,
@@ -24,8 +21,6 @@ import {
   SearchOutlined,
   SettingOutlined,
   SunOutlined,
-  TelegramFilled,
-  WechatOutlined,
 } from '@ant-design/icons';
 
 import { HttpUtil } from '@/utils';
@@ -152,7 +147,10 @@ export default function AppSidebar() {
     [t],
   );
 
-  const navItems = useMemo(() => tabs.filter((tab) => tab.key !== LOGOUT_KEY), [tabs]);
+  const navItems = useMemo(
+    () => tabs.filter((tab) => tab.key !== LOGOUT_KEY && tab.key !== '/api-docs'),
+    [tabs],
+  );
   const utilItems = useMemo(() => tabs.filter((tab) => tab.key === LOGOUT_KEY), [tabs]);
 
   const settingsChildren = useMemo<NonNullable<MenuProps['items']>>(() => {
@@ -166,31 +164,6 @@ export default function AppSidebar() {
         key: '/settings#security',
         icon: <SafetyOutlined aria-hidden />,
         label: t('pages.settings.securitySettings'),
-      },
-      {
-        key: '/settings#telegram',
-        icon: <TelegramFilled aria-hidden />,
-        label: t('pages.settings.TGBotSettings'),
-      },
-      {
-        key: '/settings#email',
-        icon: <MailOutlined aria-hidden />,
-        label: t('pages.settings.emailSettings'),
-      },
-      {
-        key: '/settings#discord',
-        icon: <DiscordOutlined aria-hidden />,
-        label: t('pages.settings.discordSettings'),
-      },
-      {
-        key: '/settings#wechat',
-        icon: <WechatOutlined aria-hidden />,
-        label: t('pages.settings.wechatSettings'),
-      },
-      {
-        key: '/settings#subscription',
-        icon: <CloudServerOutlined aria-hidden />,
-        label: t('pages.settings.subSettings'),
       },
     ];
     if (showSubFormats) {
